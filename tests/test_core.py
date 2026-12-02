@@ -1,6 +1,10 @@
 import unittest
 from pathlib import Path
 import sys
+import types
+
+# Catalog metadata can be tested without launching Inkscape.
+sys.modules.setdefault("inkex", types.ModuleType("inkex"))
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "extensions"))
 

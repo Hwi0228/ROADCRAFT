@@ -29,7 +29,13 @@ class RoadcraftTools(inkex.EffectExtension):
         pars.add_argument("--place_y", type=float, default=0.0)
 
     def _place(self, asset, label):
-        asset.transform.add_translate(self.options.place_x, self.options.place_y)
+        root = self.svg.getroot()
+        metres_per_mm = float(root.get("data-roadcraft-scale-m-per-mm", "1"))
+        mm_per_metre = 1.0 / metres_per_mm if metres_per_mm > 0 else 1.0
+        asset.set(
+            "transform",
+            f"translate({self.options.place_x},{self.options.place_y}) scale({mm_per_metre})",
+        )
         asset.label = label
         self.svg.get_current_layer().add(asset)
 

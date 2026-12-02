@@ -6,46 +6,46 @@
     <page name="roads" gui-text="도로 프리셋">
       <label>39종의 기본 도로 구성. 배경 지도나 항공사진은 Inkscape에서 먼저 열어 주세요.</label>
       <param name="road_preset" type="optiongroup" appearance="combo" gui-text="도로 유형">
-        <item value="urban_2">Urban two-way · 2 lanes</item>
-        <item value="urban_4">Urban two-way · 4 lanes</item>
-        <item value="urban_6">Urban two-way · 6 lanes</item>
-        <item value="urban_8">Urban two-way · 8 lanes</item>
-        <item value="avenue_4">Tree-lined avenue · 4 lanes</item>
-        <item value="avenue_6">Tree-lined avenue · 6 lanes</item>
-        <item value="boulevard_4">Boulevard · 4 lanes + median</item>
-        <item value="boulevard_6">Boulevard · 6 lanes + median</item>
-        <item value="oneway_2">One-way street · 2 lanes</item>
-        <item value="oneway_3">One-way street · 3 lanes</item>
-        <item value="oneway_4">One-way street · 4 lanes</item>
-        <item value="highway_2">Expressway · 2 lanes</item>
-        <item value="highway_4">Expressway · 4 lanes</item>
-        <item value="highway_6">Expressway · 6 lanes</item>
-        <item value="highway_8">Expressway · 8 lanes</item>
-        <item value="rural_2">Rural road · 2 lanes</item>
-        <item value="rural_3">Rural road · 3 lanes</item>
-        <item value="residential_2">Residential street · 2 lanes</item>
-        <item value="residential_4">Residential street · 4 lanes</item>
-        <item value="bike_1">Protected cycleway</item>
-        <item value="bike_2">Two-way cycleway</item>
-        <item value="bus_1">Dedicated bus lane</item>
-        <item value="bus_2">Two-way bus corridor</item>
-        <item value="parking_2">Street with parking · 2 lanes</item>
-        <item value="parking_4">Street with parking · 4 lanes</item>
-        <item value="transit_4">Transit boulevard · 4 lanes</item>
-        <item value="transit_6">Transit boulevard · 6 lanes</item>
-        <item value="shared_1">Shared space</item>
-        <item value="pedestrian_1">Pedestrian street</item>
-        <item value="trail_1">Multi-use path</item>
-        <item value="trail_2">Separated walking + cycling path</item>
-        <item value="ramp_1">Single-lane ramp</item>
-        <item value="ramp_2">Two-lane ramp</item>
-        <item value="turn_3">Urban street with turn lane</item>
-        <item value="turn_5">Arterial with turn lanes</item>
-        <item value="median_4">Divided arterial · 4 lanes</item>
-        <item value="median_6">Divided arterial · 6 lanes</item>
-        <item value="highway_10">Major highway · 10 lanes</item>
-        <item value="downtown_2">Downtown street · 2 lanes</item>
-        <item value="downtown_4">Downtown street · 4 lanes</item>
+        <option value="urban_2">Urban two-way · 2 lanes</option>
+        <option value="urban_4">Urban two-way · 4 lanes</option>
+        <option value="urban_6">Urban two-way · 6 lanes</option>
+        <option value="urban_8">Urban two-way · 8 lanes</option>
+        <option value="avenue_4">Tree-lined avenue · 4 lanes</option>
+        <option value="avenue_6">Tree-lined avenue · 6 lanes</option>
+        <option value="boulevard_4">Boulevard · 4 lanes + median</option>
+        <option value="boulevard_6">Boulevard · 6 lanes + median</option>
+        <option value="oneway_2">One-way street · 2 lanes</option>
+        <option value="oneway_3">One-way street · 3 lanes</option>
+        <option value="oneway_4">One-way street · 4 lanes</option>
+        <option value="highway_2">Expressway · 2 lanes</option>
+        <option value="highway_4">Expressway · 4 lanes</option>
+        <option value="highway_6">Expressway · 6 lanes</option>
+        <option value="highway_8">Expressway · 8 lanes</option>
+        <option value="rural_2">Rural road · 2 lanes</option>
+        <option value="rural_3">Rural road · 3 lanes</option>
+        <option value="residential_2">Residential street · 2 lanes</option>
+        <option value="residential_4">Residential street · 4 lanes</option>
+        <option value="bike_1">Protected cycleway</option>
+        <option value="bike_2">Two-way cycleway</option>
+        <option value="bus_1">Dedicated bus lane</option>
+        <option value="bus_2">Two-way bus corridor</option>
+        <option value="parking_2">Street with parking · 2 lanes</option>
+        <option value="parking_4">Street with parking · 4 lanes</option>
+        <option value="transit_4">Transit boulevard · 4 lanes</option>
+        <option value="transit_6">Transit boulevard · 6 lanes</option>
+        <option value="shared_1">Shared space</option>
+        <option value="pedestrian_1">Pedestrian street</option>
+        <option value="trail_1">Multi-use path</option>
+        <option value="trail_2">Separated walking + cycling path</option>
+        <option value="ramp_1">Single-lane ramp</option>
+        <option value="ramp_2">Two-lane ramp</option>
+        <option value="turn_3">Urban street with turn lane</option>
+        <option value="turn_5">Arterial with turn lanes</option>
+        <option value="median_4">Divided arterial · 4 lanes</option>
+        <option value="median_6">Divided arterial · 6 lanes</option>
+        <option value="highway_10">Major highway · 10 lanes</option>
+        <option value="downtown_2">Downtown street · 2 lanes</option>
+        <option value="downtown_4">Downtown street · 4 lanes</option>
       </param>
       <param name="road_length" type="float" min="10" max="2000" precision="1" gui-text="길이 (m)">100</param>
       <param name="lane_width_override" type="float" min="0" max="6" precision="2" gui-text="차로 폭 직접 지정 (0=기본값)">0</param>
@@ -53,47 +53,47 @@
     </page>
     <page name="intersections" gui-text="교차로">
       <param name="intersection_preset" type="optiongroup" appearance="combo" gui-text="교차로 유형">
-        <item value="cross">Four-way intersection</item>
-        <item value="tee">T-intersection</item>
-        <item value="offset">Offset intersection</item>
-        <item value="x_large">Large signalized intersection</item>
-        <item value="slip">Intersection with slip lanes</item>
-        <item value="diamond">Diamond interchange</item>
-        <item value="diverging">Diverging diamond interchange</item>
-        <item value="partial_clover">Partial cloverleaf interchange</item>
+        <option value="cross">Four-way intersection</option>
+        <option value="tee">T-intersection</option>
+        <option value="offset">Offset intersection</option>
+        <option value="x_large">Large signalized intersection</option>
+        <option value="slip">Intersection with slip lanes</option>
+        <option value="diamond">Diamond interchange</option>
+        <option value="diverging">Diverging diamond interchange</option>
+        <option value="partial_clover">Partial cloverleaf interchange</option>
       </param>
       <label>교차로 템플릿을 현재 레이어에 추가합니다. 세부 선형은 SVG 노드 편집으로 조정하세요.</label>
     </page>
     <page name="roundabouts" gui-text="회전교차로">
       <param name="roundabout_preset" type="optiongroup" appearance="combo" gui-text="회전교차로 유형">
-        <item value="mini">Mini roundabout</item>
-        <item value="single">Single-lane roundabout</item>
-        <item value="double">Two-lane roundabout</item>
-        <item value="turbo">Turbo roundabout</item>
-        <item value="compact">Compact roundabout</item>
-        <item value="large">Large roundabout</item>
-        <item value="custom">Custom multi-lane roundabout</item>
+        <option value="mini">Mini roundabout</option>
+        <option value="single">Single-lane roundabout</option>
+        <option value="double">Two-lane roundabout</option>
+        <option value="turbo">Turbo roundabout</option>
+        <option value="compact">Compact roundabout</option>
+        <option value="large">Large roundabout</option>
+        <option value="custom">Custom multi-lane roundabout</option>
       </param>
       <label>7종의 회전교차로 기본 템플릿을 추가합니다.</label>
     </page>
     <page name="markings" gui-text="노면 표시">
       <param name="marking_preset" type="optiongroup" appearance="combo" gui-text="표시 유형">
-        <item value="crosswalk">Crosswalk</item>
-        <item value="stop_line">Stop line</item>
-        <item value="bike_symbol">Bicycle symbol</item>
-        <item value="straight_arrow">Straight arrow</item>
-        <item value="left_arrow">Left arrow</item>
-        <item value="right_arrow">Right arrow</item>
-        <item value="lane_dash">Lane dash</item>
+        <option value="crosswalk">Crosswalk</option>
+        <option value="stop_line">Stop line</option>
+        <option value="bike_symbol">Bicycle symbol</option>
+        <option value="straight_arrow">Straight arrow</option>
+        <option value="left_arrow">Left arrow</option>
+        <option value="right_arrow">Right arrow</option>
+        <option value="lane_dash">Lane dash</option>
       </param>
       <label>횡단보도, 정지선, 자전거 표시, 진행 방향 화살표 등을 추가합니다.</label>
     </page>
     <page name="objects" gui-text="차량·요소">
       <param name="object_preset" type="optiongroup" appearance="combo" gui-text="요소">
-        <item value="car">Car</item>
-        <item value="bus">Bus</item>
-        <item value="truck">Truck</item>
-        <item value="bike">Bicycle</item>
+        <option value="car">Car</option>
+        <option value="bus">Bus</option>
+        <option value="truck">Truck</option>
+        <option value="bike">Bicycle</option>
       </param>
       <label>차량 실루엣을 추가합니다. 색상과 크기는 Inkscape에서 편집할 수 있습니다.</label>
     </page>
