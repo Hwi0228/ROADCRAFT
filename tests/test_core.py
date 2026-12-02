@@ -2,6 +2,7 @@ import sys, unittest, xml.etree.ElementTree as ET
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"extensions"))
 from roadcraft_geometry import flatten_svg_path, offset_polyline, polyline_length, build_road_geometry
+from roadcraft_network import snap_point, smooth_polyline, build_roundabout, build_cloverleaf
 
 class RoadGeometryTests(unittest.TestCase):
  def test_line_relative(self):
@@ -28,4 +29,30 @@ class RoadGeometryTests(unittest.TestCase):
   ET.parse(root/"symbols"/"roadcraft-symbols.svg")
  def test_bad_width(self):
   with self.assertRaises(ValueError): build_road_geometry([(0,0),(10,0)],lane_width_m=0)
+
+class RoadNetworkTests(unittest.TestCase):
+ def test_snap_to_segment(self):
+  result=snap_point((5,2), [[(0,0),(10,0)]], 3)
+  self.assertTrue(result["snapped"])
+  self.assertEqual(result["point"], (5.0,0.0))
+ def test_snap_outside_tolerance(self):
+  self.assertFalse(snap_point((5,5), [[(0,0),(10,0)]], 2)["snapped"])
+ def test_smooth_curve_preserves_endpoints(self):
+  points=[(0,0),(10,10),(20,0)]
+  curve=smooth_polyline(points, samples_per_segment=4)
+  self.assertEqual(curve[0], points[0])
+  self.assertEqual(curve[-1], points[-1])
+  self.assertGreater(len(curve),len(points))
+ def test_roundabout_shapes(self):
+  result=build_roundabout(0,0)
+  roles={s["role"] for s in result["shapes"]}
+  self.assertIn("circulating-road",roles)
+  self.assertIn("central-island",roles)
+  self.assertEqual(sum(s["role"]=="approach-road" for s in result["shapes"]),4)
+ def test_cloverleaf_shapes(self):
+  result=build_cloverleaf(0,0)
+  self.assertEqual(sum(s["role"]=="cloverleaf-ramp" for s in result["shapes"]),4)
+ def test_invalid_roundabout(self):
+  with self.assertRaises(ValueError): build_roundabout(0,0,outer_radius=30,island_radius=50)
+
 if __name__=="__main__": unittest.main()
