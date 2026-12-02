@@ -33,6 +33,7 @@ def flatten_svg_path(data,curve_steps=16):
    if start is not None and _dist(cur,start)>1e-8: pts.append(start)
    cur=start or cur; cprev=qprev=None; cmd=None; continue
   if op=="M":
+   if start is not None: raise ValueError("여러 개의 하위 경로가 포함되어 있습니다. 중심선 하나만 선택해 주세요.")
    cur=point(rel); start=cur; pts.append(cur); cmd="l" if rel else "L"
   elif op=="L": cur=point(rel); pts.append(cur); cprev=qprev=None
   elif op=="H":

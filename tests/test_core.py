@@ -1,4 +1,4 @@
-import sys, unittest
+import sys, unittest, xml.etree.ElementTree as ET
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"extensions"))
 from roadcraft_geometry import flatten_svg_path, offset_polyline, polyline_length, build_road_geometry
@@ -20,6 +20,12 @@ class RoadGeometryTests(unittest.TestCase):
   roles={s["role"] for s in r["shapes"]}; self.assertNotIn("median",roles); self.assertNotIn("center-line",roles); self.assertEqual(r["lane_count"],2)
  def test_closed_path_rejected(self):
   with self.assertRaises(ValueError): flatten_svg_path("M0 0 L10 0 L10 10 Z")
+ def test_multiple_subpaths_rejected(self):
+  with self.assertRaises(ValueError): flatten_svg_path("M0 0 L10 0 M20 0 L30 0")
+ def test_extension_xml_is_well_formed(self):
+  root=Path(__file__).resolve().parents[1]
+  ET.parse(root/"extensions"/"roadcraft_road.inx")
+  ET.parse(root/"symbols"/"roadcraft-symbols.svg")
  def test_bad_width(self):
   with self.assertRaises(ValueError): build_road_geometry([(0,0),(10,0)],lane_width_m=0)
 if __name__=="__main__": unittest.main()
