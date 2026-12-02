@@ -93,7 +93,7 @@ def _circle(cx: float, cy: float, radius: float, steps: int = 96) -> list[Point]
 
 def _annulus(cx: float, cy: float, outer: float, inner: float, steps: int = 96) -> str:
     a, b = _circle(cx, cy, outer, steps), list(reversed(_circle(cx, cy, inner, steps)))
-    return _path(a + b, True)
+    return _path(a, True) + " " + _path(b, True)
 
 
 def build_roundabout(cx: float, cy: float, outer_radius: float = 180.0,
