@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+ <name>Roadcraft — Road Builder</name><id>org.roadcraft.inkscape.road-builder</id>
+ <param name="tab" type="notebook">
+  <page name="builder" gui-text="도로 생성">
+   <label>베지어 곡선 도구(B)로 도로 중심선을 그리고 선택한 뒤 실행하세요. 곡선을 따라 실제 폭을 가진 도로 단면을 생성합니다.</label>
+   <param name="direction" type="optiongroup" appearance="minimal" gui-text="도로 방향"><option value="two-way">양방향</option><option value="one-way">일방통행</option></param>
+   <param name="lanes_each_direction" type="int" min="1" max="6" gui-text="방향별 차로 수">1</param>
+   <param name="lane_width_m" type="float" min="2" max="6" precision="2" gui-text="차로 폭 (m)">3.25</param>
+   <param name="median_width_m" type="float" min="0" max="20" precision="2" gui-text="중앙분리대 폭 (m)">1.5</param>
+   <param name="parking_width_m" type="float" min="0" max="5" precision="2" gui-text="양측 주차 차로 폭 (m)">0</param>
+   <param name="cycleway_width_m" type="float" min="0" max="10" precision="2" gui-text="양측 자전거도로 폭 (m)">0</param>
+   <param name="sidewalk_width_m" type="float" min="0" max="20" precision="2" gui-text="양측 보도 폭 (m)">2</param>
+   <param name="show_lane_markings" type="bool" gui-text="차선 및 도로 경계 표시">true</param>
+   <label>폭은 양쪽에 각각 적용됩니다. 중앙분리대는 양방향 도로에서만 사용됩니다.</label>
+   <label>생성 결과는 개별 편집 가능한 SVG 경로로 구성되며 원본 중심선은 숨겨진 가이드로 보존됩니다.</label>
+  </page>
+  <page name="workflow" gui-text="작업 방법">
+   <label>1. 배경 지도 또는 항공사진을 가져옵니다.</label><label>2. 베지어 곡선 도구(B)로 도로 중심선을 그립니다.</label><label>3. 선택 도구(F1)로 중심선 하나를 선택합니다.</label><label>4. 도로 단면을 설정하고 적용합니다.</label><label>5. 생성 그룹의 하위 경로를 선택해 색상과 모양을 편집합니다.</label>
+   <label>현재 버전은 단일 열린 경로를 지원합니다. 교차로 자동 연결과 이미지 자동 축척은 후속 작업입니다.</label>
+  </page>
+ </param>
+ <effect><object-type>path</object-type><effects-menu><submenu name="Roadcraft"/></effects-menu></effect>
+ <script><command location="inx" interpreter="python">roadcraft_road.py</command></script>
+</inkscape-extension>
