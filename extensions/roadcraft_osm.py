@@ -6,6 +6,7 @@ from __future__ import annotations
 import base64
 import json
 import mimetypes
+import ssl
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -17,6 +18,15 @@ from roadcraft_core import bbox_dimensions_mm, parse_bbox, project_lonlat
 
 OVERPASS_URL = "https://overpass-api.de/api/interpreter"
 USER_AGENT = "Roadcraft-Inkscape-Extension/0.1 (OSM data import)"
+
+
+def _build_ssl_context():
+    """Build a verified TLS context, preferring certifi when installed."""
+    try:
+        import certifi
+    except ImportError:
+        return ssl.create_default_context()
+    return ssl.create_default_context(cafile=certifi.where())
 
 
 class ImportOSMRoads(inkex.EffectExtension):
@@ -41,7 +51,9 @@ class ImportOSMRoads(inkex.EffectExtension):
             },
             method="POST",
         )
-        with urllib.request.urlopen(request, timeout=45) as response:
+        with urllib.request.urlopen(
+            request, timeout=45, context=_build_ssl_context()
+        ) as response:
             payload = json.loads(response.read().decode("utf-8"))
         return payload.get("elements", [])
 
@@ -97,6 +109,9 @@ class ImportOSMRoads(inkex.EffectExtension):
         except Exception as exc:
             raise inkex.AbortExtension(
                 "OSM download failed. Check the bounding box and network, then retry. "
+                "If this is an SSL certificate verification error, install/update "
+                "'certifi' in the Python environment used by Inkscape, or update "
+                "the operating system CA certificates. TLS verification remains enabled. "
                 f"Details: {exc}"
             )
 
