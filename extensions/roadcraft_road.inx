@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+  <name>Create Road Preset</name>
+  <id>org.roadcraft.inkscape.road-preset</id>
+  <param name="length" type="float" min="10" max="10000" gui-text="Road length (m)">120</param>
+  <param name="lanes" type="int" min="1" max="12" gui-text="Total lanes">4</param>
+  <param name="lane_width" type="float" min="2.5" max="5.0" gui-text="Lane width (m)">3.5</param>
+  <param name="level" type="float" min="-30" max="80" gui-text="Elevation (m; conceptual)">0</param>
+  <param name="shape" type="optiongroup" appearance="minimal" gui-text="Geometry">
+    <option value="straight">Straight</option>
+    <option value="curve">Curved</option>
+  </param>
+  <param name="curve_offset" type="float" min="-100" max="100" gui-text="Curve offset (m; curved only)">24</param>
+  <effect>
+    <object-type>all</object-type>
+    <effects-menu>
+      <submenu name="Roadcraft"/>
+    </effects-menu>
+  </effect>
+  <script>
+    <command location="inx" interpreter="python">roadcraft_road.py</command>
+  </script>
+</inkscape-extension>
