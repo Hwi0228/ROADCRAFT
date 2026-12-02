@@ -21,6 +21,17 @@ Road dimensions are in metres and converted to SVG user units at 96 dpi. The sel
 5. Configure the road cross-section and apply.
 6. Edit the generated group and child paths with Inkscape's normal tools.
 
+## Road-network geometry (new)
+
+The pure-Python module `extensions/roadcraft_network.py` adds reusable network primitives:
+
+- Endpoint/segment snapping with a configurable tolerance (`snap_point`).
+- Catmull–Rom curve smoothing through control points (`smooth_polyline`).
+- Conceptual roundabout geometry with a central island and configurable approaches (`build_roundabout`).
+- Schematic four-loop cloverleaf interchange geometry (`build_cloverleaf`).
+
+These functions return editable SVG path descriptions and are covered by the geometry unit tests. They are currently geometry APIs, not yet exposed as interactive Inkscape tools. The roundabout and interchange layouts are conceptual drafting primitives; they do not calculate traffic capacity, vertical clearances, design speeds or construction dimensions.
+
 ## Visual symbol library
 
 The symbols/roadcraft-symbols.svg file contains original vector symbols for cars, buses, trucks, trees, crosswalks, cycleways, arrows, bollards, traffic signals, benches and planters. Copy it into Inkscape's user symbols directory (the path is shown in Edit → Preferences → System) and restart Inkscape. Open the Symbols panel to browse and drag symbols onto the drawing.
