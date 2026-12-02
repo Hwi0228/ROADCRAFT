@@ -110,6 +110,8 @@ def build_road_geometry(points,lanes_each_direction=1,lane_width_m=3.25,median_w
     for lane in range(1,int(lanes_each_direction)): add("lane-marking",offset_path(points,sign*(median/2+lane*lane_width_m)),"none","#f5edcf",.12,"2,1.7",side+" lane divider")
   elif direction=="two-way":
    for delta in (-.07,.07): add("center-line",offset_path(points,delta),"none","#f3d76a",.16,label="Double center line")
+   for sign in (-1,1):
+    for lane in range(1,int(lanes_each_direction)): add("lane-marking",offset_path(points,sign*lane*lane_width_m),"none","#f5edcf",.12,"2,1.7","Lane divider")
   else:
    for lane in range(1,lanes): add("lane-marking",offset_path(points,-half+lane*lane_width_m),"none","#f5edcf",.12,"2,1.7","Lane divider")
  for edge in (-half,half): add("curb-line",offset_path(points,edge),"none","#e1ddd1",.18,label="Carriageway edge")
