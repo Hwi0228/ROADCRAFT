@@ -15,14 +15,21 @@ Roadcraft is an early-stage Inkscape extension toolkit for conceptual road layou
 - Inkscape 1.2 or newer (1.3+ recommended)
 - Python 3 available to Inkscape's extension runner
 - Network access for OSM import
-- No third-party Python packages are required by the extension scripts. Inkscape provides `inkex`.
+- Inkscape provides `inkex`. The OSM importer uses Python’s default trusted CA store; installing `certifi` is recommended if that store is missing or outdated.
 
 ## Install
 
 1. In Inkscape, open **Edit → Preferences → System** and locate **User extensions**.
 2. Open that directory in your file manager.
 3. Copy the contents of this repository's `extensions/` directory into the user extensions directory. Keep `roadcraft_core.py` beside the two `.inx` files and scripts.
-4. Restart Inkscape.
+4. If OSM import reports `CERTIFICATE_VERIFY_FAILED`, install or update `certifi` in the **same Python environment used by Inkscape**:
+
+   ```bash
+   python -m pip install --upgrade certifi
+   ```
+
+   Roadcraft automatically uses the `certifi` CA bundle when that package is available. Otherwise, it uses Python’s default CA store. TLS certificate verification is never disabled.
+5. Restart Inkscape.
 
 The installed directory should contain:
 
