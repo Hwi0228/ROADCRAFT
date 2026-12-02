@@ -1,2 +1,0 @@
-# Runtime dependencies are provided by Inkscape (inkex).
-# No third-party runtime packages are required for the MVP.

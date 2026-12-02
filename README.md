@@ -1,30 +1,39 @@
-# Roadcraft for Inkscape
+# Roadcraft — Street Design Toolkit for Inkscape
 
-Roadcraft is an Inkscape extension focused on drafting and editing road geometry. OSM import has been removed so the workflow stays focused on road design.
+Roadcraft is an independent Inkscape extension for conceptual street redesign and road visualization. It follows the workflow of visual road-design toolkits: place reusable road and intersection assets over a reference image, edit the SVG, and export from Inkscape.
 
-## Features
+## Current toolkit
 
-- **Tabbed Roadcraft dialog** with Road Add, Edit Selected Road, and Guide tabs.
-- **Road creation**: create straight or curved road corridors with configurable length, lane count, lane width, and conceptual elevation.
-- **Selected-road editing**: update the width, lane count, lane markings, and elevation metadata of a Roadcraft-generated road.
-- **Editable SVG**: generated geometry remains native SVG paths and can be reshaped with Inkscape's Node tool.
+- **39 road presets**: two-way streets, avenues, boulevards, one-way streets, expressways, rural and residential roads, cycleways, bus lanes, parking, transit streets, pedestrian spaces, trails, ramps and divided arterials.
+- **8 intersection templates**: four-way, T, offset, signalized, slip-lane, diamond, diverging-diamond and partial-cloverleaf.
+- **7 roundabout templates**: mini, single-lane, two-lane, turbo, compact, large and custom multi-lane.
+- **Road markings**: crosswalk, stop line, bicycle symbol, turn arrows and lane dashes.
+- **Street objects**: car, bus, truck and bicycle silhouettes.
+- **Scale reference**: record a known SVG distance and its real-world distance as document metadata.
+- **Editable SVG**: assets are grouped SVG objects with descriptive labels and metadata.
 
-Elevation is currently 2D metadata only; it does not generate 3D bridges or tunnels. The MVP road corridor uses stroked centerlines rather than surveyed road-edge geometry.
+## Workflow
 
-## Requirements
+1. Open a map, aerial photo, or screenshot in Inkscape using **File → Import**.
+2. Open **Extensions → Roadcraft → Roadcraft — Street Design Toolkit**.
+3. Select a tab and asset preset, then click **Apply** to insert it into the current layer.
+4. Move, rotate, recolor, resize, duplicate and reshape the generated SVG groups using native Inkscape tools.
+5. Use the **스케일** tab to store a known-distance reference. Export the final image using Inkscape's normal PNG or SVG export.
 
-- Inkscape 1.2 or newer (1.3+ recommended)
-- Python 3 available to Inkscape's extension runner
-- Inkscape provides the `inkex` module
+## Important limitations
+
+- This is a conceptual visualization toolkit, not a traffic simulator or civil-engineering design system.
+- Presets are original parametric starter geometry, not copies of Streetcraft Studio's proprietary assets.
+- The scale tab records a real-world scale reference in document metadata. It does not yet calibrate or resample an imported raster image automatically.
+- The extension dialog inserts one selected asset per Apply action; it is not a persistent drag-and-drop dock. Use Inkscape's selector to position and transform inserted assets.
+- Road/intersection templates are schematic and must not be treated as construction-ready designs or as verified against local road standards.
 
 ## Install
 
 1. In Inkscape, open **Edit → Preferences → System** and locate **User extensions**.
-2. Copy the contents of this repository's `extensions/` directory into that folder.
+2. Copy all files from this repository's `extensions/` folder into the user extensions folder.
 3. Restart Inkscape.
-4. Open **Extensions → Roadcraft → Roadcraft — Road Design**.
-
-The dialog contains three tabs. Use **도로 추가** to create a road. Use **선택 도로 편집** after selecting a Roadcraft-generated road path or its layer.
+4. Open **Extensions → Roadcraft → Roadcraft — Street Design Toolkit**.
 
 ## Development
 
@@ -34,4 +43,4 @@ Run tests with:
 python -m unittest discover -s tests -v
 ```
 
-The extension scripts require Inkscape's `inkex` module and are launched by Inkscape.
+The extension uses Inkscape's bundled `inkex` runtime.

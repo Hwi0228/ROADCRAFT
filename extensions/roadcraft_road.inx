@@ -1,40 +1,112 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
-  <name>Roadcraft — Road Design</name>
-  <id>org.roadcraft.inkscape.road-design</id>
+  <name>Roadcraft — Street Design Toolkit</name>
+  <id>org.roadcraft.inkscape.street-toolkit</id>
   <param name="tab" type="notebook">
-    <page name="add" gui-text="도로 추가">
-      <param name="length" type="float" min="10" max="10000" precision="1" gui-text="도로 길이 (m)">120</param>
-      <param name="lanes" type="int" min="1" max="12" gui-text="전체 차로 수">4</param>
-      <param name="lane_width" type="float" min="2.5" max="5.0" precision="2" gui-text="차로 폭 (m)">3.5</param>
-      <param name="level" type="float" min="-30" max="80" precision="1" gui-text="설계 고도 (m)">0</param>
-      <param name="shape" type="optiongroup" appearance="combo" gui-text="도로 형상">
-        <option value="straight" default="true">직선</option>
-        <option value="curve">곡선</option>
+    <page name="roads" gui-text="도로 프리셋">
+      <label>39종의 기본 도로 구성. 배경 지도나 항공사진은 Inkscape에서 먼저 열어 주세요.</label>
+      <param name="road_preset" type="optiongroup" appearance="combo" gui-text="도로 유형">
+        <item value="urban_2">Urban two-way · 2 lanes</item>
+        <item value="urban_4">Urban two-way · 4 lanes</item>
+        <item value="urban_6">Urban two-way · 6 lanes</item>
+        <item value="urban_8">Urban two-way · 8 lanes</item>
+        <item value="avenue_4">Tree-lined avenue · 4 lanes</item>
+        <item value="avenue_6">Tree-lined avenue · 6 lanes</item>
+        <item value="boulevard_4">Boulevard · 4 lanes + median</item>
+        <item value="boulevard_6">Boulevard · 6 lanes + median</item>
+        <item value="oneway_2">One-way street · 2 lanes</item>
+        <item value="oneway_3">One-way street · 3 lanes</item>
+        <item value="oneway_4">One-way street · 4 lanes</item>
+        <item value="highway_2">Expressway · 2 lanes</item>
+        <item value="highway_4">Expressway · 4 lanes</item>
+        <item value="highway_6">Expressway · 6 lanes</item>
+        <item value="highway_8">Expressway · 8 lanes</item>
+        <item value="rural_2">Rural road · 2 lanes</item>
+        <item value="rural_3">Rural road · 3 lanes</item>
+        <item value="residential_2">Residential street · 2 lanes</item>
+        <item value="residential_4">Residential street · 4 lanes</item>
+        <item value="bike_1">Protected cycleway</item>
+        <item value="bike_2">Two-way cycleway</item>
+        <item value="bus_1">Dedicated bus lane</item>
+        <item value="bus_2">Two-way bus corridor</item>
+        <item value="parking_2">Street with parking · 2 lanes</item>
+        <item value="parking_4">Street with parking · 4 lanes</item>
+        <item value="transit_4">Transit boulevard · 4 lanes</item>
+        <item value="transit_6">Transit boulevard · 6 lanes</item>
+        <item value="shared_1">Shared space</item>
+        <item value="pedestrian_1">Pedestrian street</item>
+        <item value="trail_1">Multi-use path</item>
+        <item value="trail_2">Separated walking + cycling path</item>
+        <item value="ramp_1">Single-lane ramp</item>
+        <item value="ramp_2">Two-lane ramp</item>
+        <item value="turn_3">Urban street with turn lane</item>
+        <item value="turn_5">Arterial with turn lanes</item>
+        <item value="median_4">Divided arterial · 4 lanes</item>
+        <item value="median_6">Divided arterial · 6 lanes</item>
+        <item value="highway_10">Major highway · 10 lanes</item>
+        <item value="downtown_2">Downtown street · 2 lanes</item>
+        <item value="downtown_4">Downtown street · 4 lanes</item>
       </param>
-      <param name="curve_offset" type="float" min="-100" max="100" precision="1" gui-text="곡선 오프셋 (m)">24</param>
-      <label>적용을 누르면 현재 문서에 새 도로 레이어가 생성됩니다.</label>
+      <param name="road_length" type="float" min="10" max="2000" precision="1" gui-text="길이 (m)">100</param>
+      <param name="lane_width_override" type="float" min="0" max="6" precision="2" gui-text="차로 폭 직접 지정 (0=기본값)">0</param>
+      <label>적용을 누르면 선택한 도로가 현재 레이어에 추가됩니다.</label>
     </page>
-    <page name="edit" gui-text="선택 도로 편집">
-      <label>먼저 캔버스에서 Roadcraft가 생성한 도로의 선 또는 레이어를 선택하세요.</label>
-      <param name="edit_lanes" type="int" min="1" max="12" gui-text="전체 차로 수">4</param>
-      <param name="edit_lane_width" type="float" min="2.5" max="5.0" precision="2" gui-text="차로 폭 (m)">3.5</param>
-      <param name="edit_level" type="float" min="-30" max="80" precision="1" gui-text="설계 고도 (m)">0</param>
-      <label>적용하면 선택한 도로의 폭, 차로 표시, 고도 메타데이터가 갱신됩니다.</label>
+    <page name="intersections" gui-text="교차로">
+      <param name="intersection_preset" type="optiongroup" appearance="combo" gui-text="교차로 유형">
+        <item value="cross">Four-way intersection</item>
+        <item value="tee">T-intersection</item>
+        <item value="offset">Offset intersection</item>
+        <item value="x_large">Large signalized intersection</item>
+        <item value="slip">Intersection with slip lanes</item>
+        <item value="diamond">Diamond interchange</item>
+        <item value="diverging">Diverging diamond interchange</item>
+        <item value="partial_clover">Partial cloverleaf interchange</item>
+      </param>
+      <label>교차로 템플릿을 현재 레이어에 추가합니다. 세부 선형은 SVG 노드 편집으로 조정하세요.</label>
     </page>
-    <page name="about" gui-text="안내">
-      <label>Roadcraft는 Inkscape에서 도로 선형을 빠르게 작성하고 편집하기 위한 도구입니다.</label>
-      <label>고도는 현재 2D 도면의 메타데이터이며 3D 교량·터널 모델은 아닙니다.</label>
-      <label>도로 생성 후 노드 도구로 중심 경로를 직접 다듬을 수 있습니다.</label>
+    <page name="roundabouts" gui-text="회전교차로">
+      <param name="roundabout_preset" type="optiongroup" appearance="combo" gui-text="회전교차로 유형">
+        <item value="mini">Mini roundabout</item>
+        <item value="single">Single-lane roundabout</item>
+        <item value="double">Two-lane roundabout</item>
+        <item value="turbo">Turbo roundabout</item>
+        <item value="compact">Compact roundabout</item>
+        <item value="large">Large roundabout</item>
+        <item value="custom">Custom multi-lane roundabout</item>
+      </param>
+      <label>7종의 회전교차로 기본 템플릿을 추가합니다.</label>
+    </page>
+    <page name="markings" gui-text="노면 표시">
+      <param name="marking_preset" type="optiongroup" appearance="combo" gui-text="표시 유형">
+        <item value="crosswalk">Crosswalk</item>
+        <item value="stop_line">Stop line</item>
+        <item value="bike_symbol">Bicycle symbol</item>
+        <item value="straight_arrow">Straight arrow</item>
+        <item value="left_arrow">Left arrow</item>
+        <item value="right_arrow">Right arrow</item>
+        <item value="lane_dash">Lane dash</item>
+      </param>
+      <label>횡단보도, 정지선, 자전거 표시, 진행 방향 화살표 등을 추가합니다.</label>
+    </page>
+    <page name="objects" gui-text="차량·요소">
+      <param name="object_preset" type="optiongroup" appearance="combo" gui-text="요소">
+        <item value="car">Car</item>
+        <item value="bus">Bus</item>
+        <item value="truck">Truck</item>
+        <item value="bike">Bicycle</item>
+      </param>
+      <label>차량 실루엣을 추가합니다. 색상과 크기는 Inkscape에서 편집할 수 있습니다.</label>
+    </page>
+    <page name="scale" gui-text="스케일">
+      <label>배경 이미지의 두 지점 사이 SVG 거리를 측정한 뒤 실제 거리를 입력하세요.</label>
+      <param name="scale_measured_mm" type="float" min="0.01" max="100000" precision="2" gui-text="도면상 거리 (SVG mm)">100</param>
+      <param name="scale_real_m" type="float" min="0.01" max="1000000" precision="2" gui-text="실제 거리 (m)">100</param>
+      <label>문서에 스케일 메타데이터를 기록합니다. 기존 배경 이미지의 픽셀 크기를 자동으로 바꾸지는 않습니다.</label>
     </page>
   </param>
   <effect>
     <object-type>all</object-type>
-    <effects-menu>
-      <submenu name="Roadcraft"/>
-    </effects-menu>
+    <effects-menu><submenu name="Roadcraft"/></effects-menu>
   </effect>
-  <script>
-    <command location="inx" interpreter="python">roadcraft_road.py</command>
-  </script>
+  <script><command location="inx" interpreter="python">roadcraft_road.py</command></script>
 </inkscape-extension>
