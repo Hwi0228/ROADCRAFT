@@ -1,112 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
-  <name>Roadcraft — Street Design Toolkit</name>
-  <id>org.roadcraft.inkscape.street-toolkit</id>
-  <param name="tab" type="notebook">
-    <page name="roads" gui-text="도로 프리셋">
-      <label>39종의 기본 도로 구성. 배경 지도나 항공사진은 Inkscape에서 먼저 열어 주세요.</label>
-      <param name="road_preset" type="optiongroup" appearance="combo" gui-text="도로 유형">
-        <option value="urban_2">Urban two-way · 2 lanes</option>
-        <option value="urban_4">Urban two-way · 4 lanes</option>
-        <option value="urban_6">Urban two-way · 6 lanes</option>
-        <option value="urban_8">Urban two-way · 8 lanes</option>
-        <option value="avenue_4">Tree-lined avenue · 4 lanes</option>
-        <option value="avenue_6">Tree-lined avenue · 6 lanes</option>
-        <option value="boulevard_4">Boulevard · 4 lanes + median</option>
-        <option value="boulevard_6">Boulevard · 6 lanes + median</option>
-        <option value="oneway_2">One-way street · 2 lanes</option>
-        <option value="oneway_3">One-way street · 3 lanes</option>
-        <option value="oneway_4">One-way street · 4 lanes</option>
-        <option value="highway_2">Expressway · 2 lanes</option>
-        <option value="highway_4">Expressway · 4 lanes</option>
-        <option value="highway_6">Expressway · 6 lanes</option>
-        <option value="highway_8">Expressway · 8 lanes</option>
-        <option value="rural_2">Rural road · 2 lanes</option>
-        <option value="rural_3">Rural road · 3 lanes</option>
-        <option value="residential_2">Residential street · 2 lanes</option>
-        <option value="residential_4">Residential street · 4 lanes</option>
-        <option value="bike_1">Protected cycleway</option>
-        <option value="bike_2">Two-way cycleway</option>
-        <option value="bus_1">Dedicated bus lane</option>
-        <option value="bus_2">Two-way bus corridor</option>
-        <option value="parking_2">Street with parking · 2 lanes</option>
-        <option value="parking_4">Street with parking · 4 lanes</option>
-        <option value="transit_4">Transit boulevard · 4 lanes</option>
-        <option value="transit_6">Transit boulevard · 6 lanes</option>
-        <option value="shared_1">Shared space</option>
-        <option value="pedestrian_1">Pedestrian street</option>
-        <option value="trail_1">Multi-use path</option>
-        <option value="trail_2">Separated walking + cycling path</option>
-        <option value="ramp_1">Single-lane ramp</option>
-        <option value="ramp_2">Two-lane ramp</option>
-        <option value="turn_3">Urban street with turn lane</option>
-        <option value="turn_5">Arterial with turn lanes</option>
-        <option value="median_4">Divided arterial · 4 lanes</option>
-        <option value="median_6">Divided arterial · 6 lanes</option>
-        <option value="highway_10">Major highway · 10 lanes</option>
-        <option value="downtown_2">Downtown street · 2 lanes</option>
-        <option value="downtown_4">Downtown street · 4 lanes</option>
-      </param>
-      <param name="road_length" type="float" min="10" max="2000" precision="1" gui-text="길이 (m)">100</param>
-      <param name="lane_width_override" type="float" min="0" max="6" precision="2" gui-text="차로 폭 직접 지정 (0=기본값)">0</param>
-      <label>적용을 누르면 선택한 도로가 현재 레이어에 추가됩니다.</label>
-    </page>
-    <page name="intersections" gui-text="교차로">
-      <param name="intersection_preset" type="optiongroup" appearance="combo" gui-text="교차로 유형">
-        <option value="cross">Four-way intersection</option>
-        <option value="tee">T-intersection</option>
-        <option value="offset">Offset intersection</option>
-        <option value="x_large">Large signalized intersection</option>
-        <option value="slip">Intersection with slip lanes</option>
-        <option value="diamond">Diamond interchange</option>
-        <option value="diverging">Diverging diamond interchange</option>
-        <option value="partial_clover">Partial cloverleaf interchange</option>
-      </param>
-      <label>교차로 템플릿을 현재 레이어에 추가합니다. 세부 선형은 SVG 노드 편집으로 조정하세요.</label>
-    </page>
-    <page name="roundabouts" gui-text="회전교차로">
-      <param name="roundabout_preset" type="optiongroup" appearance="combo" gui-text="회전교차로 유형">
-        <option value="mini">Mini roundabout</option>
-        <option value="single">Single-lane roundabout</option>
-        <option value="double">Two-lane roundabout</option>
-        <option value="turbo">Turbo roundabout</option>
-        <option value="compact">Compact roundabout</option>
-        <option value="large">Large roundabout</option>
-        <option value="custom">Custom multi-lane roundabout</option>
-      </param>
-      <label>7종의 회전교차로 기본 템플릿을 추가합니다.</label>
-    </page>
-    <page name="markings" gui-text="노면 표시">
-      <param name="marking_preset" type="optiongroup" appearance="combo" gui-text="표시 유형">
-        <option value="crosswalk">Crosswalk</option>
-        <option value="stop_line">Stop line</option>
-        <option value="bike_symbol">Bicycle symbol</option>
-        <option value="straight_arrow">Straight arrow</option>
-        <option value="left_arrow">Left arrow</option>
-        <option value="right_arrow">Right arrow</option>
-        <option value="lane_dash">Lane dash</option>
-      </param>
-      <label>횡단보도, 정지선, 자전거 표시, 진행 방향 화살표 등을 추가합니다.</label>
-    </page>
-    <page name="objects" gui-text="차량·요소">
-      <param name="object_preset" type="optiongroup" appearance="combo" gui-text="요소">
-        <option value="car">Car</option>
-        <option value="bus">Bus</option>
-        <option value="truck">Truck</option>
-        <option value="bike">Bicycle</option>
-      </param>
-      <label>차량 실루엣을 추가합니다. 색상과 크기는 Inkscape에서 편집할 수 있습니다.</label>
-    </page>
-    <page name="scale" gui-text="스케일">
-      <label>배경 이미지의 두 지점 사이 SVG 거리를 측정한 뒤 실제 거리를 입력하세요.</label>
-      <param name="scale_measured_mm" type="float" min="0.01" max="100000" precision="2" gui-text="도면상 거리 (SVG mm)">100</param>
-      <param name="scale_real_m" type="float" min="0.01" max="1000000" precision="2" gui-text="실제 거리 (m)">100</param>
-      <label>문서에 스케일 메타데이터를 기록합니다. 기존 배경 이미지의 픽셀 크기를 자동으로 바꾸지는 않습니다.</label>
-    </page>
-  </param>
-  <effect>
-    <object-type>all</object-type>
-    <effects-menu><submenu name="Roadcraft"/></effects-menu>
-  </effect>
-  <script><command location="inx" interpreter="python">roadcraft_road.py</command></script>
+ <name>Roadcraft — Road Builder</name><id>org.roadcraft.inkscape.road-builder</id>
+ <param name="tab" type="notebook">
+  <page name="builder" gui-text="도로 생성">
+   <label>베지어 곡선 도구(B)로 도로 중심선을 그리고 선택한 뒤 실행하세요. 곡선을 따라 실제 폭을 가진 도로 단면을 생성합니다.</label>
+   <param name="direction" type="optiongroup" appearance="minimal" gui-text="도로 방향"><option value="two-way">양방향</option><option value="one-way">일방통행</option></param>
+   <param name="lanes_each_direction" type="int" min="1" max="6" gui-text="방향별 차로 수">1</param>
+   <param name="lane_width_m" type="float" min="2" max="6" precision="2" gui-text="차로 폭 (m)">3.25</param>
+   <param name="median_width_m" type="float" min="0" max="20" precision="2" gui-text="중앙분리대 폭 (m)">1.5</param>
+   <param name="parking_width_m" type="float" min="0" max="5" precision="2" gui-text="양측 주차 차로 폭 (m)">0</param>
+   <param name="cycleway_width_m" type="float" min="0" max="10" precision="2" gui-text="양측 자전거도로 폭 (m)">0</param>
+   <param name="sidewalk_width_m" type="float" min="0" max="20" precision="2" gui-text="양측 보도 폭 (m)">2</param>
+   <param name="show_lane_markings" type="bool" gui-text="차선 및 도로 경계 표시">true</param>
+   <label>폭은 양쪽에 각각 적용됩니다. 중앙분리대는 양방향 도로에서만 사용됩니다.</label>
+   <label>생성 결과는 개별 편집 가능한 SVG 경로로 구성되며 원본 중심선은 숨겨진 가이드로 보존됩니다.</label>
+  </page>
+  <page name="workflow" gui-text="작업 방법">
+   <label>1. 배경 지도 또는 항공사진을 가져옵니다.</label><label>2. 베지어 곡선 도구(B)로 도로 중심선을 그립니다.</label><label>3. 선택 도구(F1)로 중심선 하나를 선택합니다.</label><label>4. 도로 단면을 설정하고 적용합니다.</label><label>5. 생성 그룹의 하위 경로를 선택해 색상과 모양을 편집합니다.</label>
+   <label>현재 버전은 단일 열린 경로를 지원합니다. 교차로 자동 연결과 이미지 자동 축척은 후속 작업입니다.</label>
+  </page>
+ </param>
+ <effect><object-type>path</object-type><effects-menu><submenu name="Roadcraft"/></effects-menu></effect>
+ <script><command location="inx" interpreter="python">roadcraft_road.py</command></script>
 </inkscape-extension>
