@@ -30,7 +30,7 @@ The pure-Python module `extensions/roadcraft_network.py` adds reusable network p
 - Conceptual roundabout geometry with a central island and configurable approaches (`build_roundabout`).
 - Schematic four-loop cloverleaf interchange geometry (`build_cloverleaf`).
 
-These functions return editable SVG path descriptions and are covered by the geometry unit tests. They are currently geometry APIs, not yet exposed as interactive Inkscape tools. The roundabout and interchange layouts are conceptual drafting primitives; they do not calculate traffic capacity, vertical clearances, design speeds or construction dimensions.
+These functions return editable SVG path descriptions and are covered by the geometry unit tests. The **Junction Designer** extension (`Extensions → Roadcraft → Roadcraft — Junction Designer`) exposes roundabout and cloverleaf generation in Inkscape. Set the document-space center coordinates and the relevant dimensions in the extension dialog. The layouts are conceptual drafting primitives; the cloverleaf is shown in plan view and does not model bridge elevations or ramp weaving analysis.
 
 ## Visual symbol library
 
