@@ -58,8 +58,10 @@ class ImportOSMRoads(inkex.EffectExtension):
 
         encoded = base64.b64encode(image_path.read_bytes()).decode("ascii")
         image = inkex.Image()
-        image.set("x", "0")
-        image.set("y", "0")
+        # Imported OSM coordinates are centred around (0, 0), so the raster
+        # extent must use the same centred coordinate frame.
+        image.set("x", f"{-width_mm / 2.0:.3f}")
+        image.set("y", f"{-height_mm / 2.0:.3f}")
         image.set("width", f"{width_mm:.3f}")
         image.set("height", f"{height_mm:.3f}")
         image.set("href", f"data:{mime_type};base64,{encoded}")
@@ -76,7 +78,6 @@ class ImportOSMRoads(inkex.EffectExtension):
         except ValueError as exc:
             raise inkex.AbortExtension(str(exc))
 
-        west, south, east, north = bbox
         width_mm, height_mm = bbox_dimensions_mm(bbox)
         if width_mm <= 0 or height_mm <= 0:
             raise inkex.AbortExtension("The selected bounding box is too small.")
