@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+  <name>Roadcraft — Junction Designer</name>
+  <id>org.roadcraft.inkscape.junction-designer</id>
+  <param name="design" type="optiongroup" appearance="minimal" gui-text="설계 유형">
+    <option value="roundabout">회전교차로</option>
+    <option value="cloverleaf">클로버형 인터체인지</option>
+  </param>
+  <param name="center_x" type="float" precision="2" gui-text="중심 X (문서 단위)">0</param>
+  <param name="center_y" type="float" precision="2" gui-text="중심 Y (문서 단위)">0</param>
+  <param name="outer_radius" type="float" min="20" precision="2" gui-text="회전교차로 외곽 반경">180</param>
+  <param name="island_radius" type="float" min="5" precision="2" gui-text="중앙 교통섬 반경">65</param>
+  <param name="approach_width" type="float" min="5" precision="2" gui-text="접근로 폭">54</param>
+  <param name="arms" type="int" min="3" max="8" gui-text="접근로 개수">4</param>
+  <param name="mainline_length" type="float" min="100" precision="2" gui-text="인터체인지 주도로 길이">900</param>
+  <param name="mainline_width" type="float" min="10" precision="2" gui-text="주도로 폭">72</param>
+  <param name="ramp_width" type="float" min="5" precision="2" gui-text="램프 폭">22</param>
+  <param name="loop_radius" type="float" min="20" precision="2" gui-text="클로버 루프 반경">145</param>
+  <label>결과는 편집 가능한 SVG 경로 그룹으로 생성됩니다. 중심 좌표는 문서 좌표계 기준입니다.</label>
+  <label>현재 형상은 평면 개념도이며 고가·지하 높이, 차로 유도선 및 교통 분석은 포함하지 않습니다.</label>
+  <effect>
+    <object-type>all</object-type>
+    <effects-menu><submenu name="Roadcraft"/></effects-menu>
+  </effect>
+  <script><command location="inx" interpreter="python">roadcraft_junction.py</command></script>
+</inkscape-extension>
