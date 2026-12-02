@@ -26,6 +26,7 @@ class RoadGeometryTests(unittest.TestCase):
  def test_extension_xml_is_well_formed(self):
   root=Path(__file__).resolve().parents[1]
   ET.parse(root/"extensions"/"roadcraft_road.inx")
+  ET.parse(root/"extensions"/"roadcraft_junction.inx")
   ET.parse(root/"symbols"/"roadcraft-symbols.svg")
  def test_bad_width(self):
   with self.assertRaises(ValueError): build_road_geometry([(0,0),(10,0)],lane_width_m=0)
